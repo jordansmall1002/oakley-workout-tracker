@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Workouts">
+    <meta name="theme-color" content="#f3f5f3" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f1613" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Kris Gethin 12-week workout tracker. Check off exercises, log weights, and track your week.">
+    <title>Workout Tracker</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="top-inner">
+          <h1>Workout Tracker</h1>
+          <p class="lede">Kris Gethin’s trainer · 12 weeks · 53 training days</p>
+          <div class="metrics" id="metrics"></div>
+          <div class="week-pills" id="week-pills" role="tablist" aria-label="Week"></div>
+        </div>
+      </header>
+
+      <main class="main">
+        <p class="install-tip" id="install-tip" hidden>
+          To use this as an app: in Safari, tap Share, then Add to Home Screen.
+        </p>
+        <aside class="note">
+          <p><strong>How to log.</strong> For each set, write the weight and reps like 100 × 10. Cardio fields are for duration; Twists are check-only. DTP and pyramid fields are labeled by the target reps.</p>
+          <p><strong>When to stop.</strong> Stop a movement that causes sharp pain. A dull burn in the working muscle is normal. This is a log of the program, not medical advice. Rest days are not in the sheets.</p>
+        </aside>
+        <div id="days"></div>
+        <section class="tools">
+          <h2>Backup and reset</h2>
+          <p class="tools-copy">Export a copy of your checks and weights. Import it later if you switch phones or clear Safari data. “Clear this week” only wipes the week you’re on.</p>
+          <div class="tool-row">
+            <button type="button" class="btn" id="export-btn">Export backup</button>
+            <button type="button" class="btn" id="import-btn">Import backup</button>
+            <button type="button" class="btn btn-danger" id="clear-btn">Clear this week</button>
+          </div>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+        </section>
+        <p class="fineprint">A starting plan, not medical advice. Source: Kris Gethin’s printable workout logs from Bodybuilding.com, Weeks 1–12. Checks and weights stay on this device.</p>
+      </main>
+    </div>
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
